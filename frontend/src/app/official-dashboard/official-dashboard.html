@@ -1,0 +1,802 @@
+<div class="app-layout">
+
+  <!-- Mobile Header -->
+  <header class="mobile-header">
+    <button class="menu-toggle" (click)="mobileSidebarOpen = !mobileSidebarOpen" aria-label="Toggle menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="mobile-brand">
+      <img src="/LOGO.png" alt="CIVIX" style="height:32px;width:auto;object-fit:contain;" />
+      <span>CIVIX <span class="official-tag">Official</span></span>
+    </div>
+    <div class="mobile-avatar">
+      <span *ngIf="!currentUser?.profile_picture_url">{{ currentUser?.name ? currentUser!.name.charAt(0).toUpperCase() : 'O' }}</span>
+      <img *ngIf="currentUser?.profile_picture_url" [src]="currentUser!.profile_picture_url" alt="avatar" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />
+    </div>
+  </header>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="sidebar-backdrop" *ngIf="mobileSidebarOpen" (click)="mobileSidebarOpen = false"></div>
+
+  <!-- Persistent CIVIX Official Sidebar -->
+  <aside class="sidebar" [class.collapsed]="sidebarCollapsed" [class.mobile-open]="mobileSidebarOpen">
+    <div class="sb-brand-header">
+      <div class="sb-brand-info">
+        <img src="/LOGO.png" alt="CIVIX Logo" class="sb-logo-img" />
+        <div class="sb-brand-text" *ngIf="!sidebarCollapsed">
+          <span class="sb-brand-title">CIVIX</span>
+          <span class="sb-brand-slogan">OFFICIAL PORTAL</span>
+        </div>
+      </div>
+      <button class="sb-humber-btn" (click)="toggleSidebarCollapse()" title="Toggle Sidebar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <button class="sb-close" (click)="mobileSidebarOpen = false">&times;</button>
+    </div>
+
+
+
+    <!-- Navigation Menu -->
+    <nav class="sb-nav">
+      <div class="sb-section-label" *ngIf="!sidebarCollapsed">Navigation</div>
+
+      <button class="sb-link" [class.active]="activeNav === 'overview'" (click)="setNav('overview')" title="Dashboard Overview">
+        <div class="sb-icon-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        </div>
+        <span class="sb-link-name" *ngIf="!sidebarCollapsed">Overview</span>
+      </button>
+
+      <div class="sb-section-label" *ngIf="!sidebarCollapsed">Department Work</div>
+
+      <a class="sb-link" routerLink="/official/petitions" [class.active]="activeNav === 'petitions'" title="Petition Review">
+        <div class="sb-icon-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <span class="sb-link-name" *ngIf="!sidebarCollapsed">Petition Review</span>
+      </a>
+
+      <a class="sb-link" routerLink="/official/polls" title="Poll Management">
+        <div class="sb-icon-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+        </div>
+        <span class="sb-link-name" *ngIf="!sidebarCollapsed">Poll Management</span>
+      </a>
+
+      <a class="sb-link" routerLink="/official/reports" title="Reports &amp; Analytics">
+        <div class="sb-icon-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+        </div>
+        <span class="sb-link-name" *ngIf="!sidebarCollapsed">Reports &amp; Analytics</span>
+      </a>
+
+      <div class="sb-section-label" *ngIf="!sidebarCollapsed">Administration</div>
+
+<a class="sb-link" routerLink="/official/settings" title="Settings">
+        <div class="sb-icon-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </div>
+        <span class="sb-link-name" *ngIf="!sidebarCollapsed">Settings</span>
+      </a>
+    </nav>
+
+    <!-- Sidebar Footer -->
+    <div class="sb-footer">
+      <button class="sb-logout" (click)="promptLogout()" title="Sign Out">
+        <div class="sb-icon-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </div>
+        <span class="sb-link-name" *ngIf="!sidebarCollapsed">Sign Out</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Area -->
+  <div class="main-area">
+
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <span class="page-title">{{ getPageTitle() }}</span>
+      </div>
+      <div class="top-bar-right">
+        <div class="official-badge">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          {{ currentUser?.department || 'Municipal Dept' }}
+        </div>
+        <div class="tb-user-name">{{ currentUser?.name || 'Official' }}</div>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="main-content" [class.settings-mode]="activeNav === 'settings'">
+
+      <!-- ========================================================================= -->
+      <!-- 1. OVERVIEW TAB -->
+      <!-- ========================================================================= -->
+      <section *ngIf="activeNav === 'overview' && !selectedPetition" class="overview-section">
+
+        <!-- Welcome Hero Banner -->
+        <div class="dept-banner" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:38px;height:38px;border-radius:10px;background:#f59e0b;color:#0f172a;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <strong style="font-size:14px;color:#92400e;display:block;">{{ currentUser?.department || 'Department' }} Operations Command</strong>
+              <span style="font-size:12px;color:#78350f;">Jurisdiction: {{ currentUser?.location || 'Municipal Constituency' }} &bull; Active Grievance Triage</span>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button class="ov-action-btn secondary" (click)="launchAppTour()" style="padding:6px 12px;font-size:12px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Quick Tour
+            </button>
+            <a routerLink="/official/polls/create" class="ov-action-btn" style="padding:6px 14px;font-size:12px;text-decoration:none;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Launch Community Poll
+            </a>
+          </div>
+        </div>
+
+        <!-- 6 KPI Metric Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon teal">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div class="stat-body">
+              <span class="stat-value">{{ stats?.total_petitions ?? petitions.length }}</span>
+              <span class="stat-label">Total Assigned</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon green">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="stat-body">
+              <span class="stat-value">{{ stats?.active ?? 0 }}</span>
+              <span class="stat-label">Active Petitions</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon amber">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div class="stat-body">
+              <span class="stat-value">{{ stats?.under_review ?? 0 }}</span>
+              <span class="stat-label">Under Review</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon blue">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <div class="stat-body">
+              <span class="stat-value">{{ stats?.in_progress ?? 0 }}</span>
+              <span class="stat-label">In Progress</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon teal">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div class="stat-body">
+              <span class="stat-value">{{ stats?.resolved ?? 0 }}</span>
+              <span class="stat-label">Resolved Cases</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon purple">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="stat-body">
+              <span class="stat-value">{{ stats?.total_signatures ?? 0 }}</span>
+              <span class="stat-label">Citizen Backing</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2-Column Overview Layout (Left content + Right compact calendar) -->
+        <div class="overview-grid-layout">
+
+          <!-- LEFT COLUMN: Triage Queue & Resolution Rate -->
+          <div style="display:flex;flex-direction:column;gap:20px;">
+
+            <!-- High-Priority Grievance Triage -->
+            <div class="pdetail-card" style="margin:0;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                <h3 style="margin:0;display:flex;align-items:center;gap:8px;">
+                  <span style="color:#d97706;">&#9888;</span> High Priority &amp; Triage Queue
+                </h3>
+                <button class="ov-action-btn secondary" (click)="setNav('petitions')" style="padding:4px 10px;font-size:11.5px;">
+                  View All Petitions
+                </button>
+              </div>
+
+              <div *ngIf="urgentPetitions.length === 0" style="padding:20px;text-align:center;color:#94a3b8;font-size:13px;">
+                <p style="margin:0;">No critical urgent grievances pending triage right now.</p>
+              </div>
+
+              <div *ngIf="urgentPetitions.length > 0" style="display:flex;flex-direction:column;gap:10px;">
+                <div *ngFor="let p of urgentPetitions" 
+                     (click)="openPetitionDetail(p)"
+                     style="padding:12px 14px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;cursor:pointer;transition:all 140ms ease;"
+                     onmouseover="this.style.background='#fffbeb';this.style.borderColor='#fde68a';"
+                     onmouseout="this.style.background='#f8fafc';this.style.borderColor='#e2e8f0';">
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                    <span class="cat-badge">{{ p.category }}</span>
+                    <span class="status-pill status-{{ p.status }}">
+                      <span class="status-dot"></span> {{ getStatusLabel(p.status) }}
+                    </span>
+                  </div>
+                  <div style="font-size:13.5px;font-weight:700;color:#0f172a;margin-bottom:6px;line-height:1.3;">
+                    {{ p.title }}
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:#64748b;">
+                    <span>&#128205; {{ p.location }}</span>
+                    <strong style="color:#d97706;">{{ p.signature_count }} / {{ p.signature_goal }} ({{ getProgressPct(p.signature_count, p.signature_goal) }}%)</strong>
+                  </div>
+                  <div class="mini-pbar-bg" style="margin-top:6px;height:4px;">
+                    <div class="mini-pbar-fill" [style.width.%]="getProgressPct(p.signature_count, p.signature_goal)"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Resolution & Operational Analytics -->
+            <div class="pdetail-card" style="margin:0;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                <h3 style="margin:0;display:flex;align-items:center;gap:8px;">
+                  <span style="color:#0d9488;">&#10003;</span> Department Resolution Rate
+                </h3>
+                <a routerLink="/official/reports" class="ov-action-btn secondary" style="padding:4px 10px;font-size:11.5px;text-decoration:none;">
+                  Full Reports
+                </a>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:18px;padding:10px 0;">
+                <div [style.background]="resolutionGradient" style="width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.06);transition:all 300ms ease;">
+                  <div style="width:62px;height:62px;border-radius:50%;background:#ffffff;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                    <span style="font-size:18px;font-weight:900;color:#0f172a;line-height:1;">{{ resolutionPercentage }}%</span>
+                    <span style="font-size:8.5px;color:#64748b;font-weight:700;text-transform:uppercase;">Resolved</span>
+                  </div>
+                </div>
+                <div style="font-size:12.5px;color:#475569;line-height:1.5;">
+                  <p style="margin:0 0 4px;"><strong>{{ stats?.resolved ?? 0 }} of {{ stats?.total_petitions ?? petitions.length }}</strong> municipal grievances officially resolved in this cycle.</p>
+                  <span style="font-size:11px;color:#64748b;">Council benchmark: > 65% target</span>
+                </div>
+              </div>
+
+              <!-- Quick Operational Shortcuts -->
+              <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
+                <a routerLink="/official/polls/create" style="flex:1;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:12px;font-weight:700;color:#334155;text-decoration:none;">
+                  <span style="display:flex;align-items:center;gap:6px;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+                    Create Community Poll
+                  </span>
+                  <span style="color:#d97706;">&rarr;</span>
+                </a>
+                <a routerLink="/official/reports" style="flex:1;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:12px;font-weight:700;color:#334155;text-decoration:none;">
+                  <span style="display:flex;align-items:center;gap:6px;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+                    Monthly Report
+                  </span>
+                  <span style="color:#0d9488;">&rarr;</span>
+                </a>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT COLUMN: Compact Operational Calendar -->
+          <div class="pdetail-card d-none-mobile" style="margin:0;padding:14px 16px;box-sizing:border-box;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+              <h3 style="margin:0;font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px;">
+                <!-- <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> -->
+                CIVIX Calendar
+              </h3>
+              <div style="display:flex;align-items:center;gap:4px;">
+                <button class="ov-action-btn secondary" (click)="prevCalendarMonth()" style="padding:2px 6px;font-size:11px;height:24px;">&larr;</button>
+                <span style="font-size:12px;font-weight:800;color:#0f172a;min-width:95px;text-align:center;">{{ currentMonthYearLabel }}</span>
+                <button class="ov-action-btn secondary" (click)="nextCalendarMonth()" style="padding:2px 6px;font-size:11px;height:24px;">&rarr;</button>
+              </div>
+            </div>
+
+            <div class="dash-calendar-grid">
+              <div class="cal-day-header" *ngFor="let dayName of ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']">{{ dayName }}</div>
+              <div *ngFor="let cell of calendarDays" 
+                   class="cal-day-cell compact"
+                   [class.other-month]="!cell.isCurrentMonth"
+                   [class.today]="cell.isToday"
+                   [class.has-event]="cell.hasEvent">
+                <span class="cal-date-num">{{ cell.dayNumber }}</span>
+                <span *ngIf="cell.hasEvent" class="cal-event-dot mini" [title]="cell.eventCount + ' petition(s)'"></span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Recent Submissions Table on Overview -->
+        <div class="pdetail-card" style="margin:0;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+            <h3 style="margin:0;">Recent Petition Influx</h3>
+            <button class="ov-action-btn secondary" (click)="setNav('petitions')" style="padding:4px 10px;font-size:11.5px;">
+              Manage All ({{ petitions.length }})
+            </button>
+          </div>
+
+          <div *ngIf="recentPetitions.length === 0" style="padding:30px;text-align:center;color:#94a3b8;">
+            No petitions available in this department.
+          </div>
+
+          <div *ngIf="recentPetitions.length > 0" class="petition-table" style="border:none;box-shadow:none;">
+            <div class="pt-header">
+              <span>Title & Submitter</span>
+              <span>Category</span>
+              <span>Signatures</span>
+              <span>Status</span>
+              <span>Action</span>
+            </div>
+
+            <div class="pt-row" *ngFor="let p of recentPetitions">
+              <div class="pt-title-cell">
+                <span class="pt-title" (click)="openPetitionDetail(p)">{{ p.title }}</span>
+                <span class="pt-loc">&#128205; {{ p.location }} &bull; {{ p.created_at | date:'mediumDate' }}</span>
+              </div>
+              <div>
+                <span class="cat-badge">{{ p.category }}</span>
+              </div>
+              <div>
+                <div class="mini-pbar-bg">
+                  <div class="mini-pbar-fill" [style.width.%]="getProgressPct(p.signature_count, p.signature_goal)"></div>
+                </div>
+                <span class="mini-pbar-label">{{ p.signature_count }} / {{ p.signature_goal }} ({{ getProgressPct(p.signature_count, p.signature_goal) }}%)</span>
+              </div>
+              <div>
+                <span class="status-pill status-{{ p.status }}">
+                  <span class="status-dot"></span> {{ getStatusLabel(p.status) }}
+                </span>
+              </div>
+              <div>
+                <button class="btn-apply" (click)="openPetitionDetail(p)" style="padding:5px 12px;font-size:11.5px;">
+                  Inspect & Respond
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ========================================================================= -->
+      <!-- 2. PETITIONS REVIEW TAB -->
+      <!-- ========================================================================= -->
+      <section *ngIf="activeNav === 'petitions' && !selectedPetition">
+
+        <!-- Command Header & Filter Bar -->
+        <div class="panel-header">
+          <div>
+            <h2>Department Grievances & Petitions</h2>
+            <!-- <p>Review citizen cases, inspect evidence photographs, change statuses, and issue official council response statements.</p> -->
+          </div>
+          <div class="panel-controls">
+            <!-- View Mode Switcher -->
+            <div style="display:inline-flex;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;background:#f8fafc;">
+              <button (click)="viewMode = 'grid'" [style.background]="viewMode === 'grid' ? '#d97706' : 'transparent'" [style.color]="viewMode === 'grid' ? '#fff' : '#64748b'" style="border:none;padding:7px 11px;cursor:pointer;display:flex;align-items:center;" title="Grid View">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+              </button>
+              <button (click)="viewMode = 'table'" [style.background]="viewMode === 'table' ? '#d97706' : 'transparent'" [style.color]="viewMode === 'table' ? '#fff' : '#64748b'" style="border:none;padding:7px 11px;cursor:pointer;display:flex;align-items:center;" title="Table View">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              </button>
+            </div>
+
+            <!-- Search input -->
+            <div class="search-wrap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" [(ngModel)]="searchQuery" placeholder="Search title, location..." />
+            </div>
+
+            <!-- Status filter -->
+            <select [(ngModel)]="selectedStatus" (ngModelChange)="loadPetitions()">
+              <option *ngFor="let s of statuses" [value]="s.value">{{ s.label }}</option>
+            </select>
+
+            <!-- Category filter -->
+            <!-- <select [(ngModel)]="selectedCategory">
+              <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+            </select> -->
+
+            <!-- Refresh Button -->
+            <button class="ov-action-btn secondary" (click)="loadPetitions()" title="Reload petitions">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Loading State -->
+        <div *ngIf="loadingPetitions" class="loading-state">
+          <div class="spinner"></div>
+          <span>Loading municipal petitions database...</span>
+        </div>
+
+        <!-- Empty State -->
+        <div *ngIf="!loadingPetitions && filteredPetitions.length === 0" class="empty-state">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <div style="font-weight:700;color:#334155;font-size:15px;">No Petitions Found</div>
+          <p style="margin:0;font-size:13px;max-width:320px;">No records match your selected status, category, or search filters.</p>
+          <button class="ov-action-btn secondary" (click)="selectedStatus = 'all'; selectedCategory = 'all'; searchQuery = ''; loadPetitions();">
+            Clear Filters
+          </button>
+        </div>
+
+        <!-- GRID VIEW -->
+        <div *ngIf="!loadingPetitions && filteredPetitions.length > 0 && viewMode === 'grid'" 
+             style="display:grid;grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));gap:16px;">
+          <div *ngFor="let p of filteredPetitions" 
+               class="pdetail-card" 
+               style="display:flex;flex-direction:column;justify-content:space-between;padding:18px;margin:0;transition:all 140ms ease;"
+               onmouseover="this.style.boxShadow='0 8px 24px rgba(0,0,0,0.08)';this.style.borderColor='#cbd5e1';"
+               onmouseout="this.style.boxShadow='0 1px 4px rgba(0,0,0,0.03)';this.style.borderColor='#e2e8f0';">
+            
+            <div>
+              <!-- Header tags -->
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                <span class="cat-badge">{{ p.category }}</span>
+                <span class="status-pill status-{{ p.status }}">
+                  <span class="status-dot"></span> {{ getStatusLabel(p.status) }}
+                </span>
+              </div>
+
+              <!-- Title -->
+              <h4 (click)="openPetitionDetail(p)" 
+                  style="font-size:15px;font-weight:800;color:#0f172a;margin:0 0 8px;line-height:1.35;cursor:pointer;"
+                  onmouseover="this.style.color='#d97706'"
+                  onmouseout="this.style.color='#0f172a'">
+                {{ p.title }}
+              </h4>
+
+              <!-- Meta info -->
+              <div style="font-size:12px;color:#64748b;margin-bottom:12px;display:flex;flex-direction:column;gap:3px;">
+                <span>&#128205; {{ p.location }}</span>
+                <span>&#128197; {{ p.created_at | date:'mediumDate' }}</span>
+              </div>
+
+              <!-- Signature progress -->
+              <div style="margin-bottom:14px;">
+                <div class="mini-pbar-bg" style="height:6px;">
+                  <div class="mini-pbar-fill" [style.width.%]="getProgressPct(p.signature_count, p.signature_goal)"></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:600;color:#64748b;margin-top:4px;">
+                  <span>Signatures</span>
+                  <strong style="color:#0f172a;">{{ p.signature_count }} / {{ p.signature_goal }} ({{ getProgressPct(p.signature_count, p.signature_goal) }}%)</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Footer Action Row -->
+            <div style="border-top:1px solid #f1f5f9;padding-top:12px;display:flex;flex-direction:column;gap:8px;">
+              <!-- Quick Status Selector -->
+              <div style="display:flex;align-items:center;gap:6px;">
+                <select class="status-select" [(ngModel)]="statusUpdates[p.id]">
+                  <option value="active">Active</option>
+                  <option value="under_review">Under Review</option>
+                  <option value="in_progress">In Progress</option>
+                  <option value="resolved">Resolved</option>
+                  <option value="closed">Closed</option>
+                </select>
+                <button class="btn-apply" [disabled]="updatingStatusId === p.id || statusUpdates[p.id] === p.status" (click)="updateStatus(p)">
+                  <span *ngIf="updatingStatusId === p.id" class="mini-spin"></span>
+                  Save
+                </button>
+              </div>
+
+              <div style="display:flex;gap:6px;">
+                <button class="ov-action-btn secondary" (click)="openPetitionDetail(p)" style="flex:1;padding:7px;font-size:12px;justify-content:center;">
+                  Inspect & Respond
+                </button>
+                <button class="ov-action-btn" (click)="createPollForPetition(p)" style="padding:7px 10px;font-size:12px;justify-content:center;" title="Create community poll from this issue">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- TABLE VIEW -->
+        <div *ngIf="!loadingPetitions && filteredPetitions.length > 0 && viewMode === 'table'" class="petition-table">
+          <div class="pt-header">
+            <span>Title & Location</span>
+            <span>Category</span>
+            <span>Citizen Backing</span>
+            <span>Status</span>
+            <span>Triage Controls</span>
+          </div>
+
+          <div class="pt-row" *ngFor="let p of filteredPetitions">
+            <div class="pt-title-cell">
+              <span class="pt-title" (click)="openPetitionDetail(p)">{{ p.title }}</span>
+              <span class="pt-loc">&#128205; {{ p.location }} &bull; {{ p.created_at | date:'mediumDate' }}</span>
+            </div>
+            <div>
+              <span class="cat-badge">{{ p.category }}</span>
+            </div>
+            <div>
+              <div class="mini-pbar-bg">
+                <div class="mini-pbar-fill" [style.width.%]="getProgressPct(p.signature_count, p.signature_goal)"></div>
+              </div>
+              <span class="mini-pbar-label">{{ p.signature_count }} / {{ p.signature_goal }} ({{ getProgressPct(p.signature_count, p.signature_goal) }}%)</span>
+            </div>
+            <div>
+              <span class="status-pill status-{{ p.status }}">
+                <span class="status-dot"></span> {{ getStatusLabel(p.status) }}
+              </span>
+            </div>
+            <div class="pt-action-cell">
+              <select class="status-select" [(ngModel)]="statusUpdates[p.id]">
+                <option value="active">Active</option>
+                <option value="under_review">Under Review</option>
+                <option value="in_progress">In Progress</option>
+                <option value="resolved">Resolved</option>
+                <option value="closed">Closed</option>
+              </select>
+              <button class="btn-apply" [disabled]="updatingStatusId === p.id || statusUpdates[p.id] === p.status" (click)="updateStatus(p)">
+                <span *ngIf="updatingStatusId === p.id" class="mini-spin"></span>
+                Save
+              </button>
+              <button class="ov-action-btn secondary" (click)="openPetitionDetail(p)" style="padding:5px 8px;font-size:11px;" title="Full review">
+                &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ========================================================================= -->
+      <!-- 3. PETITION DETAIL & OFFICIAL RESPONSE VIEW (When selected) -->
+      <!-- ========================================================================= -->
+      <section *ngIf="selectedPetition" class="pet-page-container">
+
+        <!-- Navigation bar -->
+        <div class="page-nav-bar">
+          <button class="btn-back" (click)="closePetitionDetail()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+            <span>Back to Petitions List</span>
+          </button>
+          <div class="pdetail-nav-actions">
+            <span class="status-pill status-{{ selectedPetition.status }}" style="font-size:12px;padding:5px 12px;">
+              <span class="status-dot"></span> {{ getStatusLabel(selectedPetition.status) }}
+            </span>
+            <button class="ov-action-btn" (click)="createPollForPetition(selectedPetition)" style="padding:6px 12px;font-size:12.5px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+              Create Community Poll
+            </button>
+          </div>
+        </div>
+
+        <div class="pdetail-layout">
+
+          <!-- Left Column: Case Information & Evidence -->
+          <div class="pdetail-main">
+
+            <!-- Hero Case Card -->
+            <div class="pdetail-hero-card">
+              <div class="pdetail-tags">
+                <span class="cat-badge" style="font-size:11.5px;padding:3px 9px;">{{ selectedPetition.category }}</span>
+                <span style="font-size:12px;color:#94a3b8;">Case #{{ selectedPetition.id }}</span>
+              </div>
+              <h2 class="pdetail-title">{{ selectedPetition.title }}</h2>
+              <div class="pdetail-meta">
+                <span class="pmeta-item">&#128205; {{ selectedPetition.location }}</span>
+                <span class="pmeta-item">&#128197; Filed on {{ selectedPetition.created_at | date:'fullDate' }}</span>
+                <span class="pmeta-item" *ngIf="selectedPetition.user">&#128100; Submitted by {{ selectedPetition.user.name }}</span>
+              </div>
+            </div>
+
+            <!-- Description Card -->
+            <div class="pdetail-card">
+              <h3>Citizen Statement & Grievance</h3>
+              <p class="pdetail-desc">{{ selectedPetition.description }}</p>
+            </div>
+
+            <!-- Citizen Evidence Photographs -->
+            <div class="pdetail-card">
+              <h3>Citizen Evidence & On-Site Media</h3>
+              <div *ngIf="getPetitionPhotos(selectedPetition).length === 0" class="empty-evidence">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <span>No evidence photos were submitted with this petition.</span>
+              </div>
+              <div *ngIf="getPetitionPhotos(selectedPetition).length > 0" class="pdetail-photos-grid">
+                <div *ngFor="let photo of getPetitionPhotos(selectedPetition)" 
+                     class="pdetail-photo-item"
+                     (click)="openPhotoZoom(photo)"
+                     title="Click to zoom photograph">
+                  <img [src]="photo" alt="Evidence photo" class="pdetail-photo-img" />
+                  <div class="photo-zoom-hint">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Published Official Responses & Field Notes -->
+            <div class="pdetail-card official-card">
+              <div class="ocard-header">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <h4>Published Official Council Responses</h4>
+              </div>
+
+              <!-- Existing Responses -->
+              <div *ngIf="selectedPetition.official_responses && selectedPetition.official_responses.length > 0" class="official-responses-list">
+                <div class="official-response-box" *ngFor="let r of selectedPetition.official_responses">
+                  <div class="resp-author">
+                    &#9873; Official Statement from {{ r.official_name || 'Municipal Authority' }}
+                  </div>
+                  <div class="resp-text">{{ r.response_text || r.response }}</div>
+                  <div *ngIf="r.action_taken" class="resp-action">
+                    &#9881; Action Item: {{ r.action_taken }}
+                  </div>
+                  <div class="resp-date">{{ r.created_at | date:'medium' }}</div>
+                </div>
+              </div>
+
+              <div *ngIf="!selectedPetition.official_responses || selectedPetition.official_responses.length === 0" style="font-size:13px;color:#92400e;margin-bottom:14px;">
+                No official response statement has been published to citizens yet.
+              </div>
+
+              <!-- Add New Official Response Form -->
+              <div class="add-response-box">
+                <label class="form-label">Publish Official Response / Public Notice</label>
+                <textarea rows="3" [(ngModel)]="responseText" placeholder="Draft official statement visible to all petition signers and constituency citizens..."></textarea>
+
+                <label class="form-label" style="margin-top:10px;">Field Action Taken / Engineering Roadmap (Optional)</label>
+                <input type="text" [(ngModel)]="actionTaken" placeholder="e.g., Road repair work scheduled for next Tuesday by Public Works Dept" />
+
+                <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+                  <button class="btn-apply" [disabled]="submittingResponse || !responseText.trim()" (click)="submitResponse()" style="padding:8px 18px;font-size:13px;">
+                    <span *ngIf="submittingResponse" class="mini-spin"></span>
+                    Publish Response to Public
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Right Column: Status Triage & Backing Meter -->
+          <div class="pdetail-sidebar">
+
+            <!-- Signatures Card -->
+            <div class="pside-card">
+              <div class="pside-header">
+                <span class="pside-count">{{ selectedPetition.signature_count }}</span>
+                <span class="pside-goal">/ {{ selectedPetition.signature_goal }} Goal</span>
+              </div>
+              <div class="pside-pbar-bg">
+                <div class="pside-pbar-fill" [style.width.%]="getProgressPct(selectedPetition.signature_count, selectedPetition.signature_goal)"></div>
+              </div>
+              <div class="pside-pbar-info">
+                <strong>{{ getProgressPct(selectedPetition.signature_count, selectedPetition.signature_goal) }}%</strong> citizen support milestone achieved.
+              </div>
+            </div>
+
+            <!-- Triage Status Update Card -->
+            <div class="pside-card">
+              <h4 style="font-size:14px;font-weight:800;color:#0f172a;margin:0 0 6px;">Manage Triage Status</h4>
+              <p style="font-size:12px;color:#64748b;margin:0 0 10px;">Updating status will notify registered citizens in the jurisdiction.</p>
+
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <select class="status-select" [(ngModel)]="statusUpdates[selectedPetition.id]" style="padding:8px 10px;font-size:13px;">
+                  <option value="active">Active</option>
+                  <option value="under_review">Under Review</option>
+                  <option value="in_progress">In Progress</option>
+                  <option value="resolved">Resolved</option>
+                  <option value="closed">Closed</option>
+                </select>
+                <button class="btn-apply" [disabled]="updatingStatusId === selectedPetition.id || statusUpdates[selectedPetition.id] === selectedPetition.status" (click)="updateStatus(selectedPetition)" style="padding:8px 14px;font-size:13px;justify-content:center;">
+                  <span *ngIf="updatingStatusId === selectedPetition.id" class="mini-spin"></span>
+                  Save Triage Status
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+     
+    </main>
+
+  </div>
+
+  <!-- Photo Lightbox Zoom Modal -->
+  <div class="photo-zoom-modal-backdrop" *ngIf="zoomedPhotoUrl" (click)="closePhotoZoom()">
+    <div class="photo-zoom-content" (click)="$event.stopPropagation()">
+      <button class="photo-zoom-close" (click)="closePhotoZoom()">&times;</button>
+      <img [src]="zoomedPhotoUrl" alt="Zoomed evidence" class="zoomed-photo-img" />
+    </div>
+  </div>
+
+  <!-- Interactive 4-Step Platform Tour Modal -->
+  <div class="app-tour-backdrop" *ngIf="showAppTour">
+    <div class="app-tour-card" *ngIf="tourSteps[currentTourStepIndex] as currentStep">
+      <div class="at-card-header">
+        <div class="at-icon-wrap" [innerHTML]="getSafeSvg(currentStep.iconSvg)"></div>
+        <div class="at-header-text">
+          <span class="at-step-badge">{{ currentStep.badge }}</span>
+          <h3 class="at-title">{{ currentStep.title }}</h3>
+        </div>
+        <button class="at-close-btn" (click)="skipAppTour()">&times;</button>
+      </div>
+
+      <div class="at-card-body">
+        <div class="at-feature-box">
+          <div class="at-fb-item">
+            <span class="at-fb-label">Platform Purpose</span>
+            <span class="at-fb-text">{{ currentStep.purpose }}</span>
+          </div>
+          <div class="at-fb-item">
+            <span class="at-fb-label">Operational Benefit</span>
+            <span class="at-fb-text">{{ currentStep.whyUse }}</span>
+          </div>
+        </div>
+        <p class="at-description">{{ currentStep.description }}</p>
+      </div>
+
+      <div class="at-card-footer">
+        <div class="at-dots">
+          <span *ngFor="let s of tourSteps; let idx = index" class="at-progress-dot" [class.active]="idx === currentTourStepIndex"></span>
+        </div>
+        <div class="at-footer-actions">
+          <button class="btn-tour-skip" (click)="skipAppTour()">Skip Tour</button>
+          <div style="display:flex;gap:8px;">
+            <button class="btn-tour-back" *ngIf="currentTourStepIndex > 0" (click)="prevTourStep()">Back</button>
+            <button class="btn-tour-next" (click)="nextTourStep()">
+              {{ currentTourStepIndex === tourSteps.length - 1 ? 'Finish Tour' : 'Next Step' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logout Confirmation Modal -->
+  <div class="confirm-modal-backdrop" *ngIf="logoutConfirmOpen">
+    <div class="confirm-modal-card">
+      <div class="confirm-modal-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </div>
+      <h3>Sign Out of Official Portal?</h3>
+      <p>Your session will be closed securely. Any unsaved drafts will be retained locally.</p>
+      <div class="confirm-modal-actions">
+        <button class="btn-cmodal-cancel" (click)="cancelLogout()">Cancel</button>
+        <button class="btn-cmodal-danger" [disabled]="loggingOut" (click)="confirmLogout()">
+          <span *ngIf="loggingOut" class="mini-spin"></span>
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" *ngIf="toasts.length > 0">
+    <div *ngFor="let t of toasts" class="toast-item toast-{{ t.type }}">
+      <span>{{ t.message }}</span>
+      <button class="toast-close" (click)="dismissToast(t.id)">&times;</button>
+    </div>
+  </div>
+
+</div>
